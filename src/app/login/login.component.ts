@@ -13,6 +13,12 @@ export class LoginComponent {
   loginForm: FormGroup;
   errorMessage: string | null = null;
   loading = false;
+  currentLang: string = 'ES';
+  showPassword = false;
+
+  onLangChange(event: Event): void {
+    this.currentLang = (event.target as HTMLSelectElement).value;
+  }
 
   constructor(
     private fb: FormBuilder,
@@ -26,6 +32,7 @@ export class LoginComponent {
   }
 
   // Envía credenciales al backend
+  //{ "email": "admin@test.com", "password": "admin123" }
   onSubmit(): void {
     if (this.loginForm.invalid) return;
 
@@ -37,10 +44,12 @@ export class LoginComponent {
         this.loading = false;
         // Aquí se manejaría el token recibido
         console.log('Login exitoso', res);
+        alert("Login exitoso 🎉");
       },
       error: (err) => {
         this.loading = false;
         this.errorMessage = err.message;
+        alert("Error al iniciar sesión ❌");
       }
     });
   }
@@ -54,11 +63,13 @@ export class LoginComponent {
       next: (res) => {
         this.loading = false;
         // Redirige al usuario a la URL proporcionada por el backend
-        window.location.href = res.redirectUrl;
+        console.log('Login exitoso', res);
+        alert("Login exitoso 🎉");
       },
       error: (err) => {
         this.loading = false;
         this.errorMessage = err.message;
+        alert("Error al iniciar sesión ❌");
       }
     });
   }

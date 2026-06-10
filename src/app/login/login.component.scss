@@ -1,4 +1,31 @@
 // Estilos del componente de login: layout dos columnas con imagen y formulario
+@font-face {
+  font-family: 'Lato';
+  src: url('../../assets/fonts/Lato/Lato-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../../assets/fonts/Lato/Lato-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lato';
+  src: url('../../assets/fonts/Lato/Lato-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+$font-lato: 'Lato', sans-serif;
+
+$font-weight-regular: 500;
+$font-weight-bold: 700;
+$font-weight-black: 900;
+
 .login-container {
   display: flex;
   height: 100vh;
@@ -25,17 +52,19 @@
   flex: 1;
   height: 700px;
   max-width: 400px;
-  padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: #FFFFFF;
   position: relative;
+  padding: 2rem 1.5rem;
 
   p {
-    margin-top: 4rem;
+    margin-top: 2rem;
     margin-bottom: 1rem;
     font-size: 1.2rem;
+    font-family: $font-lato;
+    $font-weight-bold: 700;
   }
 
   form {
@@ -53,20 +82,37 @@
       padding: 0.6rem;
       font-size: 1rem;
       letter-spacing: 1px;
+      background-color: #FF6C00;
+      color: #FFF;
+      margin-bottom: 30px;
     }
   }
 
-.logo-econocom {
-  margin: 21px;
-  position: absolute;
-  bottom: 0;
-  right: 0;
+.econocom {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.language-selector select {
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 }
 
 .sso-text {
      margin-top: 1px;
-    font-size: 1rem;
     color: #6A7282;
   }
 
@@ -75,12 +121,19 @@
   margin-top: 1rem;
   padding: 0.6rem;
   font-size: 1rem;
-  background-color: #0849B9;
+  background-color: #16697A;
+  color: #FFF;
 }
 
 .sso-register {
   color: #F5816B;
   text-decoration: underline;
+}
+
+#sso-text {
+  font-family: $font-lato;
+  $font-weight-black: 500;
+   font-size: 1rem;
 }
 
 .error-message {
@@ -93,4 +146,5 @@
   text-align: center;
   font-size: 0.9rem;
 }
+
 
