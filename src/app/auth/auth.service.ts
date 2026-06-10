@@ -9,15 +9,7 @@ export interface LoginRequest {
   password: string;
 }
 
-export interface SsoRequest {
-   ssoToken: string;
-}
-
 export interface LoginResponse {
-  token: string;
-}
-
-export interface SsoResponse {
   token: string;
 }
 
@@ -27,7 +19,6 @@ export interface SsoResponse {
 export class AuthService {
 
   private apiUrl = 'http://localhost:8080/api/auth';
-  private ssoToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9';
 
   constructor(private http: HttpClient) { }
 
@@ -37,12 +28,11 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
-  // Solicita inicio de sesión mediante SSO, enviando el token simulado
-   ssoLogin(): Observable<SsoResponse> {
-      const payload: SsoRequest = { ssoToken: this.ssoToken };
-      return this.http.post<SsoResponse>(`${this.apiUrl}/sso`, payload)
-        .pipe(catchError(this.handleError));
-    }
+  // Solicita inicio de sesión mediante SSO
+  ssoLogin(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/sso`, { observe: 'response' })
+      .pipe(catchError(this.handleError));
+  }
 
   // Manejo centralizado de errores HTTP
   private handleError(error: HttpErrorResponse) {
